@@ -13,6 +13,8 @@ import Returns from './pages/Returns';
 import Notifications from './pages/Notifications';
 import SettingsPage from './pages/Settings';
 import Login from './pages/Login';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsAndConditions from './pages/TermsAndConditions';
 import { Bell, Settings, Search } from 'lucide-react';
 
 function App() {
@@ -40,6 +42,14 @@ function App() {
     setAdminUser(null);
     localStorage.removeItem('gharbaitho_admin_session');
   };
+
+  // Public Routes (Bypass Authentication)
+  if (location.pathname.toLowerCase().includes('/privacy')) {
+    return <PrivacyPolicy />;
+  }
+  if (location.pathname.toLowerCase().includes('/terms')) {
+    return <TermsAndConditions />;
+  }
 
   if (!adminUser) {
     return <Login onLoginSuccess={handleLoginSuccess} />;
